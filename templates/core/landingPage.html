@@ -14,8 +14,17 @@
         theme: {
           extend: {
             colors: {
-              primary: "#6366f1",
-              secondary: "#8b5cf6",
+              primary: "#d4a574",
+              secondary: "#c08552",
+              beige: {
+                50: "#faf8f5",
+                100: "#f5f0e8",
+                200: "#e8dcc8",
+                300: "#d4a574",
+                400: "#c08552",
+                500: "#a67142",
+                600: "#8b5e35",
+              },
             },
           },
         },
@@ -23,47 +32,45 @@
     </script>
   </head>
 
-  <body class="bg-gray-900 text-white font-sans">
+  <body class="bg-beige-50 text-gray-800 font-sans">
     <!-- Navbar -->
     <nav
-      class="fixed w-full bg-gray-900/95 backdrop-blur-sm z-50 border-b border-gray-800">
+      class="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-beige-200 shadow-sm">
       <div class="max-w-7xl mx-auto px-6 py-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-2">
             <svg
-              class="w-8 h-8 text-indigo-500"
-              fill="none"
-              stroke="currentColor"
+              class="w-8 h-8 text-beige-400"
+              fill="currentColor"
               viewBox="0 0 24 24">
               <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
-            <span class="text-xl font-bold">CharityAI</span>
+            <span class="text-xl font-bold text-beige-600">CharityAI</span>
           </div>
           <div class="hidden md:flex items-center space-x-8">
             <a
               href="#features"
-              class="text-gray-300 hover:text-white transition"
+              class="text-gray-600 hover:text-beige-500 transition"
               >Fonctionnalités</a
             >
             <a
               href="#how-it-works"
-              class="text-gray-300 hover:text-white transition"
+              class="text-gray-600 hover:text-beige-500 transition"
               >Comment ça marche</a
             >
-            <a href="#about" class="text-gray-300 hover:text-white transition"
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-beige-500 transition"
               >À propos</a
             >
             <a
-              href="/dashboard"
-              class="bg-indigo-600 px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-semibold">
+              href="dashboard.html"
+              class="bg-beige-400 px-6 py-2 rounded-full hover:bg-beige-500 transition font-semibold text-white shadow-md">
               Tableau de bord
             </a>
           </div>
-          <button class="md:hidden text-gray-300">
+          <button class="md:hidden text-gray-600">
             <svg
               class="w-6 h-6"
               fill="none"
@@ -82,32 +89,33 @@
 
     <!-- Hero Section -->
     <section
-      class="min-h-screen flex items-center justify-center text-center px-6 pt-20">
+      class="min-h-screen flex items-center justify-center text-center px-6 pt-20 bg-gradient-to-b from-beige-50 via-white to-beige-100">
       <div class="max-w-5xl mx-auto">
         <div class="mb-6">
           <span
-            class="bg-indigo-600/20 text-indigo-400 px-4 py-2 rounded-full text-sm font-semibold">
-            Intelligence Artificielle pour le secteur associatif
+            class="bg-beige-200 text-beige-600 px-5 py-2 rounded-full text-sm font-semibold shadow-sm">
+            💝 Intelligence Artificielle pour le secteur associatif
           </span>
         </div>
-        <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
-          Optimisez l'Impact de Votre
+        <h1
+          class="text-6xl md:text-7xl font-bold mb-6 leading-tight text-gray-800">
+          Amplifiez l'Impact de Votre
           <span
-            class="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+            class="bg-gradient-to-r from-beige-400 to-beige-500 bg-clip-text text-transparent">
             Association
           </span>
         </h1>
         <p
-          class="text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+          class="text-xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
           Plateforme d'analyse intelligente dédiée aux associations françaises.
-          Transformez vos données en insights actionnables grâce au machine
-          learning et des tableaux de bord interactifs.
+          Transformez vos données en insights actionnables pour maximiser votre
+          impact social.
         </p>
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href="/dashboard"
-            class="bg-indigo-600 px-8 py-4 rounded-lg text-white font-semibold hover:bg-indigo-700 transition shadow-lg shadow-indigo-600/50 text-lg">
+            href="dashboard.html"
+            class="bg-beige-400 px-10 py-4 rounded-full text-white font-semibold hover:bg-beige-500 transition shadow-lg hover:shadow-xl text-lg">
             Commencer l'analyse
             <svg
               class="w-5 h-5 inline-block ml-2"
@@ -123,47 +131,47 @@
           </a>
           <a
             href="#how-it-works"
-            class="border border-gray-700 px-8 py-4 rounded-lg text-white font-semibold hover:bg-gray-800 transition text-lg">
+            class="border-2 border-beige-300 px-10 py-4 rounded-full text-beige-600 font-semibold hover:bg-beige-50 transition text-lg">
             En savoir plus
           </a>
         </div>
-        <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+        <div
+          class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto bg-white rounded-2xl p-8 shadow-lg">
           <div>
-            <div class="text-4xl font-bold text-indigo-400">500+</div>
-            <div class="text-gray-400 mt-2">Associations</div>
+            <div class="text-4xl font-bold text-beige-500">500+</div>
+            <div class="text-gray-600 mt-2">Associations</div>
           </div>
           <div>
-            <div class="text-4xl font-bold text-indigo-400">10M+</div>
-            <div class="text-gray-400 mt-2">Données analysées</div>
+            <div class="text-4xl font-bold text-beige-500">10M+</div>
+            <div class="text-gray-600 mt-2">Données analysées</div>
           </div>
           <div>
-            <div class="text-4xl font-bold text-indigo-400">98%</div>
-            <div class="text-gray-400 mt-2">Satisfaction</div>
+            <div class="text-4xl font-bold text-beige-500">98%</div>
+            <div class="text-gray-600 mt-2">Satisfaction</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-20 px-6 bg-gray-800/50">
+    <section id="features" class="py-20 px-6 bg-beige-100">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">
-            Fonctionnalités Puissantes
+          <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
+            Outils Dédiés aux Associations
           </h2>
-          <p class="text-gray-400 text-lg max-w-2xl mx-auto">
-            Des outils conçus spécifiquement pour les besoins des associations
-            françaises
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Des solutions pensées avec ❤️ pour amplifier votre mission sociale
           </p>
         </div>
         <div class="grid md:grid-cols-3 gap-8">
           <!-- Feature 1 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-indigo-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-beige-200 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-indigo-400"
+                class="w-8 h-8 text-beige-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -174,8 +182,10 @@
                   d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Machine Learning Avancé</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Machine Learning Intelligent
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Prédictions intelligentes et détection d'anomalies pour optimiser
               vos campagnes de dons et identifier les tendances.
             </p>
@@ -183,11 +193,11 @@
 
           <!-- Feature 2 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-purple-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-amber-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-purple-400"
+                class="w-8 h-8 text-amber-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -198,8 +208,10 @@
                   d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Tableaux de Bord Interactifs</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Tableaux de Bord Interactifs
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Visualisations dynamiques avec Power BI pour suivre vos KPIs et
               prendre des décisions éclairées en temps réel.
             </p>
@@ -207,11 +219,11 @@
 
           <!-- Feature 3 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-pink-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-rose-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-pink-400"
+                class="w-8 h-8 text-rose-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -222,8 +234,10 @@
                   d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Sécurité et Conformité</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Sécurité et Conformité
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Conforme RGPD avec cryptage des données. Vos informations
               sensibles sont protégées selon les normes françaises.
             </p>
@@ -231,11 +245,11 @@
 
           <!-- Feature 4 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-green-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-emerald-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-green-400"
+                class="w-8 h-8 text-emerald-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -246,8 +260,10 @@
                   d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Analyse des Donateurs</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Analyse des Donateurs
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Segmentation intelligente et scoring des donateurs pour maximiser
               l'engagement et la fidélisation.
             </p>
@@ -255,11 +271,11 @@
 
           <!-- Feature 5 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-yellow-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-yellow-400"
+                class="w-8 h-8 text-orange-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -270,8 +286,10 @@
                   d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Performance en Temps Réel</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Performance en Temps Réel
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Surveillez l'impact de vos actions instantanément avec des
               métriques actualisées en continu.
             </p>
@@ -279,11 +297,11 @@
 
           <!-- Feature 6 -->
           <div
-            class="bg-gray-900 p-8 rounded-xl border border-gray-800 hover:border-indigo-600 transition">
+            class="bg-white p-8 rounded-2xl border-2 border-beige-200 hover:border-beige-400 hover:shadow-xl transition-all">
             <div
-              class="bg-blue-600/20 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+              class="bg-sky-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
               <svg
-                class="w-8 h-8 text-blue-400"
+                class="w-8 h-8 text-sky-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -294,8 +312,10 @@
                   d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
               </svg>
             </div>
-            <h3 class="text-xl font-bold mb-3">Rapports Personnalisés</h3>
-            <p class="text-gray-400 leading-relaxed">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Rapports Personnalisés
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
               Générez des rapports automatiques adaptés aux exigences des
               organismes de contrôle et financeurs.
             </p>
@@ -305,54 +325,58 @@
     </section>
 
     <!-- How It Works Section -->
-    <section id="how-it-works" class="py-20 px-6">
+    <section id="how-it-works" class="py-20 px-6 bg-white">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">Comment ça marche</h2>
-          <p class="text-gray-400 text-lg max-w-2xl mx-auto">
-            Quatre étapes simples pour transformer vos données en impact
+          <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
+            Comment ça marche
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Quatre étapes simples pour transformer vos données en impact social
           </p>
         </div>
         <div class="grid md:grid-cols-4 gap-8">
           <div class="text-center">
             <div
-              class="bg-gradient-to-br from-indigo-600 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">
+              class="bg-gradient-to-br from-beige-300 to-beige-400 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white shadow-lg">
               1
             </div>
-            <h3 class="text-xl font-bold mb-3">Connectez vos données</h3>
-            <p class="text-gray-400">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">
+              Connectez vos données
+            </h3>
+            <p class="text-gray-600">
               Importez facilement vos données depuis Excel, CSV ou votre CRM
               associatif.
             </p>
           </div>
           <div class="text-center">
             <div
-              class="bg-gradient-to-br from-purple-600 to-pink-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">
+              class="bg-gradient-to-br from-amber-300 to-amber-400 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white shadow-lg">
               2
             </div>
-            <h3 class="text-xl font-bold mb-3">L'IA analyse</h3>
-            <p class="text-gray-400">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">L'IA analyse</h3>
+            <p class="text-gray-600">
               Nos algorithmes identifient les patterns et génèrent des insights
               pertinents.
             </p>
           </div>
           <div class="text-center">
             <div
-              class="bg-gradient-to-br from-pink-600 to-red-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">
+              class="bg-gradient-to-br from-orange-300 to-orange-400 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white shadow-lg">
               3
             </div>
-            <h3 class="text-xl font-bold mb-3">Visualisez</h3>
-            <p class="text-gray-400">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">Visualisez</h3>
+            <p class="text-gray-600">
               Explorez vos données via des dashboards intuitifs et interactifs.
             </p>
           </div>
           <div class="text-center">
             <div
-              class="bg-gradient-to-br from-red-600 to-orange-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">
+              class="bg-gradient-to-br from-rose-300 to-rose-400 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white shadow-lg">
               4
             </div>
-            <h3 class="text-xl font-bold mb-3">Agissez</h3>
-            <p class="text-gray-400">
+            <h3 class="text-xl font-bold mb-3 text-gray-800">Agissez</h3>
+            <p class="text-gray-600">
               Prenez des décisions basées sur des données concrètes et
               mesurables.
             </p>
@@ -362,47 +386,47 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-6 bg-gray-800/50">
+    <section id="about" class="py-20 px-6 bg-beige-100">
       <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
               Une plateforme pensée pour les associations françaises
             </h2>
-            <p class="text-gray-400 text-lg leading-relaxed mb-6">
+            <p class="text-gray-600 text-lg leading-relaxed mb-6">
               CharityAI est née de la collaboration entre experts en data
               science et acteurs du secteur associatif français. Notre mission :
               démocratiser l'accès aux outils d'analyse avancés pour maximiser
               l'impact social.
             </p>
-            <p class="text-gray-400 text-lg leading-relaxed mb-8">
+            <p class="text-gray-600 text-lg leading-relaxed mb-8">
               Que vous soyez une petite association locale ou une grande ONG,
               notre plateforme s'adapte à vos besoins et vous aide à prendre des
               décisions éclairées pour votre cause.
             </p>
             <div class="flex items-center space-x-6">
               <div>
-                <div class="text-3xl font-bold text-indigo-400">5 ans</div>
-                <div class="text-gray-400">d'expertise</div>
+                <div class="text-3xl font-bold text-beige-500">5 ans</div>
+                <div class="text-gray-600">d'expertise</div>
               </div>
-              <div class="h-12 w-px bg-gray-700"></div>
+              <div class="h-12 w-px bg-beige-300"></div>
               <div>
-                <div class="text-3xl font-bold text-indigo-400">24/7</div>
-                <div class="text-gray-400">Support</div>
+                <div class="text-3xl font-bold text-beige-500">24/7</div>
+                <div class="text-gray-600">Support</div>
               </div>
-              <div class="h-12 w-px bg-gray-700"></div>
+              <div class="h-12 w-px bg-beige-300"></div>
               <div>
-                <div class="text-3xl font-bold text-indigo-400">100%</div>
-                <div class="text-gray-400">Made in France</div>
+                <div class="text-3xl font-bold text-beige-500">100%</div>
+                <div class="text-gray-600">Made in France</div>
               </div>
             </div>
           </div>
           <div
-            class="bg-gradient-to-br from-indigo-600/20 to-purple-600/20 rounded-2xl p-8 border border-indigo-600/30">
+            class="bg-white rounded-2xl p-8 border-2 border-beige-200 shadow-lg">
             <div class="space-y-6">
               <div class="flex items-start space-x-4">
                 <svg
-                  class="w-6 h-6 text-indigo-400 mt-1"
+                  class="w-6 h-6 text-beige-500 mt-1 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24">
@@ -413,15 +437,17 @@
                     d="M5 13l4 4L19 7"></path>
                 </svg>
                 <div>
-                  <h4 class="font-semibold mb-1">Conformité RGPD garantie</h4>
-                  <p class="text-gray-400">
+                  <h4 class="font-semibold mb-1 text-gray-800">
+                    Conformité RGPD garantie
+                  </h4>
+                  <p class="text-gray-600">
                     Hébergement en France, données sécurisées
                   </p>
                 </div>
               </div>
               <div class="flex items-start space-x-4">
                 <svg
-                  class="w-6 h-6 text-indigo-400 mt-1"
+                  class="w-6 h-6 text-beige-500 mt-1 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24">
@@ -432,15 +458,17 @@
                     d="M5 13l4 4L19 7"></path>
                 </svg>
                 <div>
-                  <h4 class="font-semibold mb-1">Formation incluse</h4>
-                  <p class="text-gray-400">
+                  <h4 class="font-semibold mb-1 text-gray-800">
+                    Formation incluse
+                  </h4>
+                  <p class="text-gray-600">
                     Accompagnement et tutoriels en français
                   </p>
                 </div>
               </div>
               <div class="flex items-start space-x-4">
                 <svg
-                  class="w-6 h-6 text-indigo-400 mt-1"
+                  class="w-6 h-6 text-beige-500 mt-1 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24">
@@ -451,15 +479,17 @@
                     d="M5 13l4 4L19 7"></path>
                 </svg>
                 <div>
-                  <h4 class="font-semibold mb-1">Tarifs solidaires</h4>
-                  <p class="text-gray-400">
+                  <h4 class="font-semibold mb-1 text-gray-800">
+                    Tarifs solidaires
+                  </h4>
+                  <p class="text-gray-600">
                     Prix adaptés à la taille de votre structure
                   </p>
                 </div>
               </div>
               <div class="flex items-start space-x-4">
                 <svg
-                  class="w-6 h-6 text-indigo-400 mt-1"
+                  class="w-6 h-6 text-beige-500 mt-1 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24">
@@ -470,8 +500,10 @@
                     d="M5 13l4 4L19 7"></path>
                 </svg>
                 <div>
-                  <h4 class="font-semibold mb-1">Intégrations natives</h4>
-                  <p class="text-gray-400">
+                  <h4 class="font-semibold mb-1 text-gray-800">
+                    Intégrations natives
+                  </h4>
+                  <p class="text-gray-600">
                     Compatible avec les outils du secteur
                   </p>
                 </div>
@@ -483,25 +515,26 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-20 px-6">
+    <section
+      class="py-20 px-6 bg-gradient-to-br from-beige-200 via-white to-beige-100">
       <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
           Prêt à transformer vos données en impact ?
         </h2>
-        <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">
+        <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
           Rejoignez des centaines d'associations qui utilisent déjà CharityAI
           pour amplifier leur impact social.
         </p>
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href="/dashboard"
-            class="bg-indigo-600 px-10 py-4 rounded-lg text-white font-semibold hover:bg-indigo-700 transition shadow-lg shadow-indigo-600/50 text-lg">
+            href="dashboard.html"
+            class="bg-beige-400 px-10 py-4 rounded-full text-white font-semibold hover:bg-beige-500 transition shadow-lg hover:shadow-xl text-lg">
             Démarrer gratuitement
           </a>
           <a
             href="#contact"
-            class="border border-gray-700 px-10 py-4 rounded-lg text-white font-semibold hover:bg-gray-800 transition text-lg">
+            class="border-2 border-beige-400 px-10 py-4 rounded-full text-beige-600 font-semibold hover:bg-beige-50 transition text-lg">
             Planifier une démo
           </a>
         </div>
@@ -509,79 +542,85 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-gray-800 py-12 px-6">
+    <footer class="border-t border-beige-200 py-12 px-6 bg-white">
       <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div class="flex items-center space-x-2 mb-4">
               <svg
-                class="w-6 h-6 text-indigo-500"
-                fill="none"
-                stroke="currentColor"
+                class="w-6 h-6 text-beige-400"
+                fill="currentColor"
                 viewBox="0 0 24 24">
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
               </svg>
-              <span class="text-lg font-bold">CharityAI</span>
+              <span class="text-lg font-bold text-beige-600">CharityAI</span>
             </div>
-            <p class="text-gray-400 text-sm">
+            <p class="text-gray-600 text-sm">
               L'intelligence artificielle au service des associations
               françaises.
             </p>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Produit</h4>
-            <ul class="space-y-2 text-gray-400 text-sm">
+            <h4 class="font-semibold mb-4 text-gray-800">Produit</h4>
+            <ul class="space-y-2 text-gray-600 text-sm">
               <li>
-                <a href="#features" class="hover:text-white transition"
+                <a href="#features" class="hover:text-beige-500 transition"
                   >Fonctionnalités</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-white transition">Tarifs</a>
+                <a href="#" class="hover:text-beige-500 transition">Tarifs</a>
               </li>
               <li>
-                <a href="#" class="hover:text-white transition">Cas d'usage</a>
+                <a href="#" class="hover:text-beige-500 transition"
+                  >Cas d'usage</a
+                >
               </li>
               <li>
-                <a href="#" class="hover:text-white transition"
+                <a href="#" class="hover:text-beige-500 transition"
                   >Documentation</a
                 >
               </li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Entreprise</h4>
-            <ul class="space-y-2 text-gray-400 text-sm">
+            <h4 class="font-semibold mb-4 text-gray-800">Entreprise</h4>
+            <ul class="space-y-2 text-gray-600 text-sm">
               <li>
-                <a href="#about" class="hover:text-white transition"
+                <a href="#about" class="hover:text-beige-500 transition"
                   >À propos</a
                 >
               </li>
-              <li><a href="#" class="hover:text-white transition">Blog</a></li>
               <li>
-                <a href="#" class="hover:text-white transition">Carrières</a>
+                <a href="#" class="hover:text-beige-500 transition">Blog</a>
               </li>
               <li>
-                <a href="#" class="hover:text-white transition">Contact</a>
+                <a href="#" class="hover:text-beige-500 transition"
+                  >Carrières</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-beige-500 transition">Contact</a>
               </li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Légal</h4>
-            <ul class="space-y-2 text-gray-400 text-sm">
+            <h4 class="font-semibold mb-4 text-gray-800">Légal</h4>
+            <ul class="space-y-2 text-gray-600 text-sm">
               <li>
-                <a href="#" class="hover:text-white transition"
+                <a href="#" class="hover:text-beige-500 transition"
                   >Confidentialité</a
                 >
               </li>
-              <li><a href="#" class="hover:text-white transition">CGU</a></li>
-              <li><a href="#" class="hover:text-white transition">RGPD</a></li>
               <li>
-                <a href="#" class="hover:text-white transition"
+                <a href="#" class="hover:text-beige-500 transition">CGU</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-beige-500 transition">RGPD</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-beige-500 transition"
                   >Mentions légales</a
                 >
               </li>
@@ -589,24 +628,24 @@
           </div>
         </div>
         <div
-          class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p class="text-gray-400 text-sm">
+          class="border-t border-beige-200 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-600 text-sm">
             © 2025 CharityAI. Tous droits réservés.
           </p>
           <div class="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" class="text-gray-400 hover:text-white transition">
+            <a href="#" class="text-gray-600 hover:text-beige-500 transition">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path
                   d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
               </svg>
             </a>
-            <a href="#" class="text-gray-400 hover:text-white transition">
+            <a href="#" class="text-gray-600 hover:text-beige-500 transition">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path
                   d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
               </svg>
             </a>
-            <a href="#" class="text-gray-400 hover:text-white transition">
+            <a href="#" class="text-gray-600 hover:text-beige-500 transition">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path
                   d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>

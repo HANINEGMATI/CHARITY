@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tableau de Bord - CharityAI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#d4a574",
+              secondary: "#c08552",
+              beige: {
+                50: "#faf8f5",
+                100: "#f5f0e8",
+                200: "#e8dcc8",
+                300: "#d4a574",
+                400: "#c08552",
+                500: "#a67142",
+                600: "#8b5e35",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-beige-50 text-gray-800 font-sans">
+    <!-- Top Navigation Bar -->
+    <nav class="fixed w-full bg-white border-b border-beige-200 z-40 shadow-sm">
+      <div class="px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <svg
+              class="w-8 h-8 text-beige-400"
+              fill="currentColor"
+              viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="text-xl font-bold text-beige-600">CharityAI</span>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-beige-500 transition">
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+            </button>
+            <div class="flex items-center space-x-3">
+              <div class="text-right">
+                <div class="text-sm font-semibold text-gray-800">
+                  Association XYZ
+                </div>
+                <div class="text-xs text-gray-500">Admin</div>
+              </div>
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-beige-300 to-beige-400 rounded-full flex items-center justify-center text-white font-semibold">
+                A
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex pt-16">
+      <!-- Sidebar -->
+      <aside
+        class="fixed left-0 top-16 h-full w-64 bg-white border-r border-beige-200 shadow-sm overflow-y-auto">
+        <div class="p-6">
+          <div class="mb-6">
+            <h3
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              Objectifs d'Analyse
+            </h3>
+            <nav class="space-y-2">
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-beige-100 text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span>Adoption Numérique</span>
+              </a>
+
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Distribution des Subventions</span>
+              </a>
+
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Couverture Associative</span>
+              </a>
+
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span>Distribution des Activités</span>
+              </a>
+
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span>Analyse de Collaboration</span>
+              </a>
+
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                </svg>
+                <span>Tendances de Dissolution</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="mb-6">
+            <h3
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              Intelligence Artificielle
+            </h3>
+            <nav class="space-y-2">
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                <span>Machine Learning</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="mb-6">
+            <h3
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              Paramètres
+            </h3>
+            <nav class="space-y-2">
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Configuration</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Help Card -->
+          <div
+            class="bg-gradient-to-br from-beige-100 to-beige-200 rounded-2xl p-4">
+            <div
+              class="flex items-center justify-center w-12 h-12 bg-white rounded-xl mb-3 mx-auto">
+              <svg
+                class="w-6 h-6 text-beige-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h4 class="text-sm font-semibold text-gray-800 text-center mb-1">
+              Besoin d'aide ?
+            </h4>
+            <p class="text-xs text-gray-600 text-center mb-3">
+              Notre équipe est là pour vous accompagner
+            </p>
+            <button
+              class="w-full bg-white text-beige-600 text-sm font-semibold py-2 px-4 rounded-lg hover:bg-beige-50 transition">
+              Contacter le support
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 ml-64 p-8 min-h-screen">
+        <!-- Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-800 mb-2">
+            Adoption Numérique
+          </h1>
+          <p class="text-gray-600">
+            Analyse de l'adoption des outils numériques par les associations
+          </p>
+        </div>
+
+        <!-- Power BI Dashboard Section -->
+        <div class="mb-8">
+          <div
+            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div
+              class="bg-gradient-to-r from-beige-100 to-white px-6 py-4 border-b border-beige-200">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-10 h-10 bg-beige-300 rounded-xl flex items-center justify-center">
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-bold text-gray-800">
+                      Tableau de Bord Power BI
+                    </h2>
+                    <p class="text-sm text-gray-600">
+                      Visualisations interactives de vos données
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                  </button>
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                  </button>
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Power BI Embed Container -->
+            <div class="p-6">
+              <div
+                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
+                style="min-height: 600px">
+                <div class="text-center p-8">
+                  <div
+                    class="w-20 h-20 bg-beige-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg
+                      class="w-10 h-10 text-beige-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    Dashboard Power BI
+                  </h3>
+                  <p class="text-gray-600 mb-4">
+                    Le tableau de bord Power BI sera intégré ici
+                  </p>
+                  <div
+                    class="inline-flex items-center space-x-2 text-sm text-beige-600 bg-beige-100 px-4 py-2 rounded-full">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Zone réservée pour l'intégration Power BI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Machine Learning Section -->
+        <div class="mb-8">
+          <div
+            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div
+              class="bg-gradient-to-r from-amber-50 to-white px-6 py-4 border-b border-beige-200">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-10 h-10 bg-amber-300 rounded-xl flex items-center justify-center">
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-bold text-gray-800">
+                      Modèle Machine Learning
+                    </h2>
+                    <p class="text-sm text-gray-600">
+                      Prédictions et analyses intelligentes
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span
+                    class="text-xs font-semibold text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full flex items-center">
+                    <span
+                      class="w-2 h-2 bg-emerald-600 rounded-full mr-2"></span>
+                    Modèle actif
+                  </span>
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <!-- ML Model Tabs -->
+              <div class="flex space-x-2 mb-6 border-b border-beige-200">
+                <button
+                  class="px-4 py-2 text-sm font-semibold text-beige-600 border-b-2 border-beige-400">
+                  Prédictions
+                </button>
+                <button
+                  class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-beige-600 hover:bg-beige-50 rounded-t-lg transition">
+                  Analyse des Tendances
+                </button>
+                <button
+                  class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-beige-600 hover:bg-beige-50 rounded-t-lg transition">
+                  Segmentation
+                </button>
+                <button
+                  class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-beige-600 hover:bg-beige-50 rounded-t-lg transition">
+                  Performance
+                </button>
+              </div>
+
+              <!-- ML Content Area -->
+              <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div
+                  class="bg-gradient-to-br from-emerald-50 to-white p-6 rounded-xl border border-emerald-200">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-gray-800">
+                      Prédiction des Dons
+                    </h3>
+                    <svg
+                      class="w-5 h-5 text-emerald-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                  </div>
+                  <div class="text-3xl font-bold text-gray-800 mb-2">
+                    €28,450
+                  </div>
+                  <p class="text-sm text-gray-600 mb-4">
+                    Prévision pour le mois prochain
+                  </p>
+                  <div class="w-full bg-emerald-100 rounded-full h-2">
+                    <div
+                      class="bg-emerald-500 h-2 rounded-full"
+                      style="width: 76%"></div>
+                  </div>
+                  <p class="text-xs text-gray-600 mt-2">
+                    Niveau de confiance: 76%
+                  </p>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl border border-blue-200">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-gray-800">
+                      Risque de Désengagement
+                    </h3>
+                    <svg
+                      class="w-5 h-5 text-blue-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                  </div>
+                  <div class="text-3xl font-bold text-gray-800 mb-2">142</div>
+                  <p class="text-sm text-gray-600 mb-4">
+                    Donateurs à risque identifiés
+                  </p>
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full"
+                      >35 élevé</span
+                    >
+                    <span
+                      class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-semibold rounded-full"
+                      >107 moyen</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- ML Visualization Area -->
+              <div
+                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
+                style="min-height: 400px">
+                <div class="text-center p-8">
+                  <div
+                    class="w-20 h-20 bg-amber-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg
+                      class="w-10 h-10 text-amber-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    Visualisations ML
+                  </h3>
+                  <p class="text-gray-600 mb-4">
+                    Les graphiques et analyses du modèle seront affichés ici
+                  </p>
+                  <div
+                    class="inline-flex items-center space-x-2 text-sm text-amber-600 bg-amber-100 px-4 py-2 rounded-full">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Zone réservée pour les visualisations ML</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ML Actions -->
+              <div
+                class="flex items-center justify-between mt-6 pt-6 border-t border-beige-200">
+                <div class="flex space-x-3">
+                  <button
+                    class="bg-beige-400 text-white px-6 py-2 rounded-full font-semibold hover:bg-beige-500 transition shadow-md">
+                    Lancer une Prédiction
+                  </button>
+                  <button
+                    class="bg-white text-beige-600 px-6 py-2 rounded-full font-semibold border-2 border-beige-300 hover:bg-beige-50 transition">
+                    Exporter les Résultats
+                  </button>
+                </div>
+                <button
+                  class="text-gray-600 hover:text-beige-500 flex items-center space-x-2 px-4 py-2 hover:bg-beige-50 rounded-lg transition">
+                  <span class="text-sm font-semibold">Voir le détail</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Info Cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border-2 border-beige-200">
+            <div class="flex items-center space-x-3 mb-4">
+              <div
+                class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                <svg
+                  class="w-6 h-6 text-purple-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-800">Dernière mise à jour</h3>
+            </div>
+            <p class="text-2xl font-bold text-gray-800">Il y a 5 min</p>
+            <p class="text-sm text-gray-600 mt-2">
+              Données synchronisées automatiquement
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border-2 border-beige-200">
+            <div class="flex items-center space-x-3 mb-4">
+              <div
+                class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
+                <svg
+                  class="w-6 h-6 text-indigo-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-800">Précision du modèle</h3>
+            </div>
+            <p class="text-2xl font-bold text-gray-800">94.2%</p>
+            <p class="text-sm text-gray-600 mt-2">
+              Performance sur les dernières prédictions
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border-2 border-beige-200">
+            <div class="flex items-center space-x-3 mb-4">
+              <div
+                class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center">
+                <svg
+                  class="w-6 h-6 text-teal-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-800">Données analysées</h3>
+            </div>
+            <p class="text-2xl font-bold text-gray-800">156K</p>
+            <p class="text-sm text-gray-600 mt-2">
+              Enregistrements traités ce mois
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Add any interactivity here
+      console.log("Dashboard loaded successfully");
+    </script>
+  </body>
+</html>
