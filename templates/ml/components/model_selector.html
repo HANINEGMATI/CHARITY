@@ -1,0 +1,173 @@
+{% comment %} Model Selector Component ======================== A reusable
+component for selecting an ML model for prediction. Supports both dropdown and
+card-based selection. Usage: {% include 'ml/components/model_selector.html' with
+objective='classification_objet_social' %} Or with pre-loaded models: {% include
+'ml/components/model_selector.html' with models=models_list %} Parameters: -
+objective: The objective slug to load models for (will fetch via API) - models:
+List of model dictionaries (if pre-loaded) - selected_model_id: ID of the
+currently selected model - display: 'dropdown' (default), 'cards', or 'tabs' -
+show_description: Whether to show model descriptions (default: true) -
+on_select_callback: JavaScript function name to call on selection {% endcomment
+%} {% with display=display|default:'dropdown' %} {% with
+show_description=show_description|default:True %}
+
+<div
+  class="model-selector"
+  data-objective="{{ objective }}"
+  data-display="{{ display }}"
+  id="model-selector-{{ objective }}">
+  {% if display == 'dropdown' %}
+  <!-- Dropdown Style Selector -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-2">
+      <svg
+        class="w-4 h-4 inline-block mr-1"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg>
+      Modèle de Prédiction
+    </label>
+
+    <div class="relative">
+      <select
+        name="model_id"
+        id="model-select-{{ objective }}"
+        class="model-select w-full px-4 py-3 pr-10 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400 bg-white text-gray-800 font-medium appearance-none cursor-pointer transition-all hover:border-beige-300">
+        <option value="" disabled selected>Chargement des modèles...</option>
+      </select>
+      <div
+        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+        <svg
+          class="w-5 h-5 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Model Description (shown when model selected) -->
+    {% if show_description %}
+    <div
+      id="model-description-{{ objective }}"
+      class="hidden mt-3 p-3 bg-beige-50 rounded-lg border border-beige-200">
+      <div class="flex items-start space-x-2">
+        <svg
+          class="w-5 h-5 text-beige-500 mt-0.5 flex-shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div>
+          <p class="model-desc-text text-sm text-gray-600"></p>
+          <div class="model-metrics mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  {% elif display == 'cards' %}
+  <!-- Card Style Selector -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-3">
+      <svg
+        class="w-4 h-4 inline-block mr-1"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg>
+      Sélectionnez un modèle
+    </label>
+
+    <input
+      type="hidden"
+      name="model_id"
+      id="model-input-{{ objective }}"
+      value="" />
+
+    <div id="model-cards-{{ objective }}" class="grid gap-3 md:grid-cols-2">
+      <!-- Cards will be loaded dynamically -->
+      <div
+        class="model-card-placeholder animate-pulse bg-gray-100 rounded-xl h-24"></div>
+      <div
+        class="model-card-placeholder animate-pulse bg-gray-100 rounded-xl h-24"></div>
+    </div>
+  </div>
+
+  {% elif display == 'tabs' %}
+  <!-- Tab Style Selector -->
+  <div class="mb-4">
+    <input
+      type="hidden"
+      name="model_id"
+      id="model-input-{{ objective }}"
+      value="" />
+
+    <div
+      id="model-tabs-{{ objective }}"
+      class="flex flex-wrap gap-2 p-1 bg-beige-100 rounded-xl"
+      role="tablist">
+      <!-- Tabs will be loaded dynamically -->
+      <div
+        class="model-tab-placeholder animate-pulse bg-gray-200 rounded-lg h-10 w-32"></div>
+      <div
+        class="model-tab-placeholder animate-pulse bg-gray-200 rounded-lg h-10 w-32"></div>
+    </div>
+
+    {% if show_description %}
+    <div
+      id="model-description-{{ objective }}"
+      class="hidden mt-3 p-3 bg-white rounded-lg border border-beige-200 shadow-sm">
+      <p class="model-desc-text text-sm text-gray-600"></p>
+      <div class="model-metrics mt-2 flex flex-wrap gap-2"></div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Loading overlay for the selector -->
+  <div
+    id="model-selector-loading-{{ objective }}"
+    class="hidden absolute inset-0 bg-white/50 flex items-center justify-center rounded-xl">
+    <svg
+      class="animate-spin w-6 h-6 text-beige-500"
+      fill="none"
+      viewBox="0 0 24 24">
+      <circle
+        class="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        stroke-width="4"></circle>
+      <path
+        class="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+  </div>
+</div>
+
+{% endwith %} {% endwith %}

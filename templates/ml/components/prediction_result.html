@@ -1,0 +1,220 @@
+{% comment %} Prediction Result Component =========================== Displays
+the result of an ML prediction with confidence visualization. Usage: {% include
+'ml/components/prediction_result.html' %} The component is hidden by default and
+populated via JavaScript. Parameters: - show_probabilities: Whether to show
+probability distribution (default: true) - show_feedback: Whether to show
+feedback buttons (default: true) - result_id: Optional ID suffix for multiple
+instances {% endcomment %} {% with result_id=result_id|default:'' %} {% with
+show_probabilities=show_probabilities|default:True %} {% with
+show_feedback=show_feedback|default:True %}
+
+<div
+  id="prediction-result{{ result_id }}"
+  class="prediction-result hidden mt-6 transition-all duration-300"
+  role="region"
+  aria-live="polite"
+  aria-label="Résultat de la prédiction">
+  <!-- Success Result -->
+  <div class="result-success hidden">
+    <div
+      class="bg-white border-2 border-green-200 rounded-2xl overflow-hidden shadow-lg">
+      <!-- Header -->
+      <div
+        class="bg-gradient-to-r from-green-50 to-emerald-50 px-6 py-4 border-b border-green-100">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div
+              class="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center">
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-800">
+                Prédiction Réussie
+              </h3>
+              <p class="text-sm text-gray-600 model-used-text">Modèle: --</p>
+            </div>
+          </div>
+          <span
+            class="latency-badge px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600">
+            -- ms
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Result -->
+      <div class="p-6">
+        <div class="text-center mb-6">
+          <p class="text-sm text-gray-500 uppercase tracking-wider mb-2">
+            Classe Prédite
+          </p>
+          <div class="prediction-value text-3xl font-bold text-gray-800 mb-4">
+            --
+          </div>
+
+          <!-- Confidence Display -->
+          <div class="confidence-section">
+            <div class="flex items-center justify-center space-x-2 mb-2">
+              <span class="text-sm text-gray-600">Confiance:</span>
+              <span
+                class="confidence-value text-lg font-semibold text-green-600"
+                >--%</span
+              >
+            </div>
+            <div
+              class="w-full max-w-xs mx-auto bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div
+                class="confidence-bar bg-gradient-to-r from-green-400 to-emerald-500 h-full rounded-full transition-all duration-500"
+                style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        {% if show_probabilities %}
+        <!-- Probability Distribution -->
+        <div
+          class="probabilities-section hidden mt-6 pt-6 border-t border-gray-100">
+          <h4
+            class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+            <svg
+              class="w-4 h-4 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+            Distribution des Probabilités
+          </h4>
+          <div class="probabilities-list space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        {% endif %} {% if show_feedback %}
+        <!-- Feedback Section -->
+        <div class="feedback-section mt-6 pt-6 border-t border-gray-100">
+          <p class="text-sm text-gray-600 mb-3">
+            Cette prédiction était-elle correcte?
+          </p>
+          <div class="flex items-center justify-center space-x-3">
+            <button
+              type="button"
+              class="feedback-btn feedback-correct px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition flex items-center space-x-2"
+              data-correct="true">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Oui</span>
+            </button>
+            <button
+              type="button"
+              class="feedback-btn feedback-incorrect px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition flex items-center space-x-2"
+              data-correct="false">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+              <span>Non</span>
+            </button>
+          </div>
+          <div
+            class="feedback-submitted hidden mt-3 text-center text-sm text-green-600">
+            <svg
+              class="w-4 h-4 inline-block mr-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"></path>
+            </svg>
+            Merci pour votre retour!
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Result -->
+  <div class="result-error hidden">
+    <div
+      class="bg-white border-2 border-red-200 rounded-2xl overflow-hidden shadow-lg">
+      <div
+        class="bg-gradient-to-r from-red-50 to-rose-50 px-6 py-4 border-b border-red-100">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-800">
+              Erreur de Prédiction
+            </h3>
+            <p class="text-sm text-red-600">Une erreur s'est produite</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="error-message text-gray-700 mb-4">--</p>
+        <button
+          type="button"
+          class="retry-btn w-full bg-red-100 text-red-700 px-4 py-2 rounded-lg hover:bg-red-200 transition flex items-center justify-center space-x-2">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>Réessayer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endwith %} {% endwith %} {% endwith %}

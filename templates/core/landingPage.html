@@ -65,7 +65,7 @@
               >À propos</a
             >
             <a
-              href="dashboard.html"
+              href="{% url 'dashboard' %}"
               class="bg-beige-400 px-6 py-2 rounded-full hover:bg-beige-500 transition font-semibold text-white shadow-md">
               Tableau de bord
             </a>
@@ -114,7 +114,7 @@
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href="dashboard.html"
+            href="{% url 'dashboard' %}"
             class="bg-beige-400 px-10 py-4 rounded-full text-white font-semibold hover:bg-beige-500 transition shadow-lg hover:shadow-xl text-lg">
             Commencer l'analyse
             <svg

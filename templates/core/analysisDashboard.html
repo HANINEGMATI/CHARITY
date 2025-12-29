@@ -1,0 +1,1392 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+    <title>Tableau de Bord - CharityAI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#d4a574",
+              secondary: "#c08552",
+              beige: {
+                50: "#faf8f5",
+                100: "#f5f0e8",
+                200: "#e8dcc8",
+                300: "#d4a574",
+                400: "#c08552",
+                500: "#a67142",
+                600: "#8b5e35",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Objective switching transitions */
+      .objective-content {
+        transition: opacity 0.3s ease-in-out;
+      }
+      .objective-content.hidden {
+        display: none;
+      }
+      .objective-nav-item.active {
+        background-color: rgb(245 240 232);
+        color: rgb(139 94 53);
+      }
+      .objective-nav-item.active svg {
+        color: rgb(139 94 53);
+      }
+      /* Model selector styles */
+      .model-card.selected {
+        border-color: rgb(192 133 82);
+        background-color: rgb(250 248 245);
+        box-shadow: 0 0 0 2px rgba(192, 133, 82, 0.2);
+      }
+      .model-info-panel {
+        animation: fadeIn 0.3s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-beige-50 text-gray-800 font-sans">
+    <!-- Top Navigation Bar -->
+    <nav class="fixed w-full bg-white border-b border-beige-200 z-40 shadow-sm">
+      <div class="px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <a
+              href="{% url 'landingPage' %}"
+              class="flex items-center space-x-2">
+              <svg
+                class="w-8 h-8 text-beige-400"
+                fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span class="text-xl font-bold text-beige-600">CharityAI</span>
+            </a>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-beige-500 transition">
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+            </button>
+            <div class="flex items-center space-x-3">
+              <div class="text-right">
+                <div class="text-sm font-semibold text-gray-800">
+                  Association XYZ
+                </div>
+                <div class="text-xs text-gray-500">Admin</div>
+              </div>
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-beige-300 to-beige-400 rounded-full flex items-center justify-center text-white font-semibold">
+                A
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex pt-16">
+      <!-- Sidebar -->
+      <aside
+        class="fixed left-0 top-16 h-full w-64 bg-white border-r border-beige-200 shadow-sm overflow-y-auto">
+        <div class="p-6">
+          <div class="mb-6">
+            <h3
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              Objectifs d'Analyse
+            </h3>
+            <nav class="space-y-2" id="objectives-nav">
+              <!-- Objective: Distribution des Activités (has ML model) -->
+              <a
+                href="#"
+                data-objective="classification_objet_social"
+                class="objective-nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span>Distribution des Activités</span>
+              </a>
+
+              <!-- Objective: Adoption Numérique -->
+              <a
+                href="#"
+                data-objective="adoption_numerique"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span>Adoption Numérique</span>
+              </a>
+
+              <!-- Objective: Distribution des Subventions -->
+              <a
+                href="#"
+                data-objective="prediction_subvention"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Distribution des Subventions</span>
+              </a>
+
+              <!-- Objective: Couverture Associative -->
+              <a
+                href="#"
+                data-objective="couverture_associative"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Couverture Associative</span>
+              </a>
+
+              <!-- Objective: Analyse de Collaboration -->
+              <a
+                href="#"
+                data-objective="analyse_collaboration"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span>Analyse de Collaboration</span>
+              </a>
+
+              <!-- Objective: Tendances de Dissolution -->
+              <a
+                href="#"
+                data-objective="tendances_dissolution"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                </svg>
+                <span>Tendances de Dissolution</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="mb-6">
+            <h3
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              Paramètres
+            </h3>
+            <nav class="space-y-2">
+              <a
+                href="#"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Configuration</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Help Card -->
+          <div
+            class="bg-gradient-to-br from-beige-100 to-beige-200 rounded-2xl p-4">
+            <div
+              class="flex items-center justify-center w-12 h-12 bg-white rounded-xl mb-3 mx-auto">
+              <svg
+                class="w-6 h-6 text-beige-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h4 class="text-sm font-semibold text-gray-800 text-center mb-1">
+              Besoin d'aide ?
+            </h4>
+            <p class="text-xs text-gray-600 text-center mb-3">
+              Notre équipe est là pour vous accompagner
+            </p>
+            <button
+              class="w-full bg-white text-beige-600 text-sm font-semibold py-2 px-4 rounded-lg hover:bg-beige-50 transition">
+              Contacter le support
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 ml-64 p-8 min-h-screen">
+        <!-- Dynamic Header -->
+        <div class="mb-8">
+          <h1
+            id="objective-title"
+            class="text-3xl font-bold text-gray-800 mb-2">
+            Distribution des Activités
+          </h1>
+          <p id="objective-description" class="text-gray-600">
+            Classification des associations par type d'activité à l'aide de
+            modèles ML
+          </p>
+        </div>
+
+        <!-- Power BI Dashboard Section -->
+        <div class="mb-8">
+          <div
+            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div
+              class="bg-gradient-to-r from-beige-100 to-white px-6 py-4 border-b border-beige-200">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-10 h-10 bg-beige-300 rounded-xl flex items-center justify-center">
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-bold text-gray-800">
+                      Tableau de Bord Power BI
+                    </h2>
+                    <p class="text-sm text-gray-600">
+                      Visualisations interactives de vos données
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition"
+                    title="Actualiser">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                  </button>
+                  <button
+                    class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition"
+                    title="Exporter">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Power BI Embed Container -->
+            <div class="p-6">
+              <div
+                id="powerbi-container"
+                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
+                style="min-height: 500px">
+                <div class="text-center p-8">
+                  <div
+                    class="w-20 h-20 bg-beige-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg
+                      class="w-10 h-10 text-beige-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold text-gray-800 mb-2">
+                    Dashboard Power BI
+                  </h3>
+                  <p class="text-gray-600 mb-4">
+                    Le tableau de bord Power BI sera intégré ici
+                  </p>
+                  <div
+                    class="inline-flex items-center space-x-2 text-sm text-beige-600 bg-beige-100 px-4 py-2 rounded-full">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Zone réservée pour l'intégration Power BI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Machine Learning Section -->
+        <div id="ml-section" class="mb-8">
+          <div
+            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div
+              class="bg-gradient-to-r from-amber-50 to-white px-6 py-4 border-b border-beige-200">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-10 h-10 bg-amber-300 rounded-xl flex items-center justify-center">
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-bold text-gray-800">
+                      Modèle Machine Learning
+                    </h2>
+                    <p class="text-sm text-gray-600">
+                      Prédictions et analyses intelligentes
+                    </p>
+                  </div>
+                </div>
+                <div id="ml-status" class="flex items-center space-x-2">
+                  <span
+                    id="model-status-badge"
+                    class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full flex items-center">
+                    <span class="w-2 h-2 bg-gray-400 rounded-full mr-2"></span>
+                    Sélectionnez un modèle
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <!-- Model Selector Section -->
+              <div class="mb-6">
+                <h3
+                  class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                  <svg
+                    class="w-5 h-5 mr-2 text-beige-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                  </svg>
+                  Sélection du Modèle
+                </h3>
+
+                <div class="relative">
+                  <select
+                    id="model-selector"
+                    class="w-full px-4 py-3 pr-10 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400 bg-white text-gray-800 font-medium appearance-none cursor-pointer transition-all hover:border-beige-300">
+                    <option value="" disabled selected>
+                      Chargement des modèles...
+                    </option>
+                  </select>
+                  <div
+                    class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                    <svg
+                      class="w-5 h-5 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Model Info Panel (shown after selection) -->
+              <div id="model-info-panel" class="hidden mb-6 model-info-panel">
+                <div
+                  class="p-4 bg-gradient-to-r from-beige-50 to-white rounded-xl border border-beige-200">
+                  <h3
+                    class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <svg
+                      class="w-5 h-5 mr-2 text-beige-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Informations du Modèle
+                  </h3>
+
+                  <div class="grid md:grid-cols-3 gap-4">
+                    <!-- Precision -->
+                    <div
+                      class="flex items-center space-x-2 bg-emerald-50 px-4 py-3 rounded-lg">
+                      <svg
+                        class="w-5 h-5 text-emerald-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      </svg>
+                      <div>
+                        <p
+                          class="text-xs text-gray-500 uppercase tracking-wider">
+                          Précision
+                        </p>
+                        <p
+                          id="model-precision"
+                          class="text-sm font-semibold text-emerald-700">
+                          --
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Model Type -->
+                    <div
+                      class="flex items-center space-x-2 bg-blue-50 px-4 py-3 rounded-lg">
+                      <svg
+                        class="w-5 h-5 text-blue-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                      </svg>
+                      <div>
+                        <p
+                          class="text-xs text-gray-500 uppercase tracking-wider">
+                          Type de Modèle
+                        </p>
+                        <p
+                          id="model-type"
+                          class="text-sm font-semibold text-blue-700">
+                          --
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Training Date -->
+                    <div
+                      class="flex items-center space-x-2 bg-purple-50 px-4 py-3 rounded-lg">
+                      <svg
+                        class="w-5 h-5 text-purple-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                      <div>
+                        <p
+                          class="text-xs text-gray-500 uppercase tracking-wider">
+                          Date d'Entraînement
+                        </p>
+                        <p
+                          id="model-training-date"
+                          class="text-sm font-semibold text-purple-700">
+                          --
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Model Description -->
+                  <div
+                    id="model-description-section"
+                    class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-100">
+                    <p
+                      class="text-xs text-gray-500 uppercase tracking-wider mb-1">
+                      Description
+                    </p>
+                    <p id="model-description" class="text-sm text-gray-700">
+                      --
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prediction Form Section -->
+              <div id="prediction-form-section" class="hidden">
+                <h3
+                  class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                  <svg
+                    class="w-5 h-5 mr-2 text-beige-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                  </svg>
+                  Formulaire de Prédiction
+                </h3>
+
+                <form
+                  id="prediction-form"
+                  data-prediction-form
+                  class="space-y-6">
+                  {% csrf_token %}
+                  <input
+                    type="hidden"
+                    id="selected-model-id"
+                    name="model_id"
+                    value="" />
+
+                  <!-- Dynamic Form Fields Container -->
+                  <div
+                    id="dynamic-form-fields"
+                    class="grid md:grid-cols-2 gap-4">
+                    <!-- Fields will be loaded dynamically based on selected model -->
+                    <div class="md:col-span-2 text-center py-8 text-gray-500">
+                      <p>
+                        Sélectionnez un modèle pour afficher le formulaire de
+                        prédiction
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="pt-4">
+                    <button
+                      type="submit"
+                      id="submit-btn"
+                      disabled
+                      class="w-full bg-gradient-to-r from-beige-400 to-beige-500 text-white px-6 py-4 rounded-xl font-semibold hover:from-beige-500 hover:to-beige-600 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2">
+                      <svg
+                        class="w-5 h-5 submit-icon"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                      </svg>
+                      <span class="submit-text">Lancer la Prédiction</span>
+                      <svg
+                        class="loading-icon hidden animate-spin w-5 h-5"
+                        fill="none"
+                        viewBox="0 0 24 24">
+                        <circle
+                          class="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          stroke-width="4"></circle>
+                        <path
+                          class="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Prediction Result Container -->
+              <div id="prediction-result" class="hidden mt-6">
+                <div class="result-success hidden">
+                  <div
+                    class="bg-white border-2 border-green-200 rounded-2xl overflow-hidden shadow-lg">
+                    <div
+                      class="bg-gradient-to-r from-green-50 to-emerald-50 px-6 py-4 border-b border-green-100">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                          <div
+                            class="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center">
+                            <svg
+                              class="w-6 h-6 text-white"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24">
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                          </div>
+                          <div>
+                            <h3 class="text-lg font-bold text-gray-800">
+                              Prédiction Réussie
+                            </h3>
+                            <p class="text-sm text-gray-600 model-used-text">
+                              Modèle: --
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          class="latency-badge px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600"
+                          >-- ms</span
+                        >
+                      </div>
+                    </div>
+                    <div class="p-6">
+                      <div class="text-center mb-6">
+                        <p
+                          class="text-sm text-gray-500 uppercase tracking-wider mb-2">
+                          Classe Prédite
+                        </p>
+                        <div
+                          class="prediction-value text-3xl font-bold text-gray-800 mb-4">
+                          --
+                        </div>
+                        <div class="confidence-section">
+                          <div
+                            class="flex items-center justify-center space-x-2 mb-2">
+                            <span class="text-sm text-gray-600"
+                              >Confiance:</span
+                            >
+                            <span
+                              class="confidence-value text-lg font-semibold text-green-600"
+                              >--%</span
+                            >
+                          </div>
+                          <div
+                            class="w-full max-w-xs mx-auto bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div
+                              class="confidence-bar bg-gradient-to-r from-green-400 to-emerald-500 h-full rounded-full transition-all duration-500"
+                              style="width: 0%"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="probabilities-section hidden mt-6 pt-6 border-t border-gray-100">
+                        <h4 class="text-sm font-semibold text-gray-700 mb-3">
+                          Distribution des Probabilités
+                        </h4>
+                        <div class="probability-bars space-y-2"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- No Model Selected Message -->
+              <div
+                id="no-model-message"
+                class="text-center py-12 text-gray-500">
+                <svg
+                  class="w-16 h-16 mx-auto mb-4 text-gray-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                  Sélectionnez un modèle pour commencer
+                </h3>
+                <p>
+                  Choisissez un objectif dans le menu puis sélectionnez un
+                  modèle ML pour effectuer des prédictions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // State management
+        let currentObjective = "classification_objet_social";
+        let currentModelId = null;
+        let modelsCache = {};
+
+        // Objective configurations
+        const objectives = {
+          classification_objet_social: {
+            title: "Distribution des Activités",
+            description:
+              "Classification des associations par type d'activité à l'aide de modèles ML",
+            hasML: true,
+          },
+          adoption_numerique: {
+            title: "Adoption Numérique",
+            description:
+              "Analyse de l'adoption des outils numériques par les associations",
+            hasML: false,
+          },
+          prediction_subvention: {
+            title: "Distribution des Subventions",
+            description:
+              "Prédiction et analyse de la distribution des subventions",
+            hasML: true,
+          },
+          couverture_associative: {
+            title: "Couverture Associative",
+            description:
+              "Analyse de la couverture territoriale des associations",
+            hasML: false,
+          },
+          analyse_collaboration: {
+            title: "Analyse de Collaboration",
+            description: "Étude des collaborations entre associations",
+            hasML: false,
+          },
+          tendances_dissolution: {
+            title: "Tendances de Dissolution",
+            description:
+              "Analyse des tendances de dissolution des associations",
+            hasML: false,
+          },
+        };
+
+        // DOM Elements
+        const modelSelector = document.getElementById("model-selector");
+        const modelInfoPanel = document.getElementById("model-info-panel");
+        const predictionFormSection = document.getElementById(
+          "prediction-form-section"
+        );
+        const noModelMessage = document.getElementById("no-model-message");
+        const modelStatusBadge = document.getElementById("model-status-badge");
+        const submitBtn = document.getElementById("submit-btn");
+
+        // Load models for an objective
+        async function loadModelsForObjective(objective) {
+          const selector = document.getElementById("model-selector");
+          selector.innerHTML =
+            '<option value="" disabled selected>Chargement des modèles...</option>';
+
+          // Reset UI
+          hideModelInfo();
+          hidePredictionForm();
+          showNoModelMessage();
+
+          if (!objectives[objective]?.hasML) {
+            selector.innerHTML =
+              '<option value="" disabled selected>Aucun modèle ML pour cet objectif</option>';
+            return;
+          }
+
+          try {
+            const response = await fetch(
+              `/ml/api/objectives/${objective}/models/`
+            );
+            const data = await response.json();
+
+            if (data.success && data.data.models.length > 0) {
+              modelsCache[objective] = data.data.models;
+              renderModelSelector(data.data.models);
+            } else {
+              selector.innerHTML =
+                '<option value="" disabled selected>Aucun modèle disponible</option>';
+            }
+          } catch (error) {
+            console.error("Error loading models:", error);
+            selector.innerHTML =
+              '<option value="" disabled selected>Erreur de chargement</option>';
+          }
+        }
+
+        // Render model selector dropdown
+        function renderModelSelector(models) {
+          const selector = document.getElementById("model-selector");
+          selector.innerHTML =
+            '<option value="" disabled selected>Sélectionnez un modèle...</option>';
+
+          models.forEach((model) => {
+            const option = document.createElement("option");
+            option.value = model.model_id;
+            option.textContent = `${model.name} (v${model.version})`;
+            if (model.is_default) {
+              option.textContent += " ⭐";
+            }
+            selector.appendChild(option);
+          });
+        }
+
+        // Show model information panel - uses data from models_impl.py
+        function showModelInfo(model) {
+          const panel = document.getElementById("model-info-panel");
+          const precisionEl = document.getElementById("model-precision");
+          const typeEl = document.getElementById("model-type");
+          const dateEl = document.getElementById("model-training-date");
+          const descriptionEl = document.getElementById("model-description");
+
+          // Set precision from model config metadata (from models_impl.py)
+          // Priority: model.accuracy (direct from config) > model.metadata.accuracy > model.metrics.accuracy
+          let accuracy =
+            model.accuracy ||
+            model.metadata?.accuracy ||
+            model.metrics?.accuracy;
+          if (accuracy) {
+            const accuracyPercent =
+              typeof accuracy === "number" && accuracy <= 1
+                ? (accuracy * 100).toFixed(1)
+                : accuracy;
+            precisionEl.textContent = accuracyPercent + "%";
+          } else {
+            precisionEl.textContent = "N/A";
+          }
+
+          // Set model type from config metadata (from models_impl.py)
+          // Priority: model.model_type (direct) > model.metadata.algorithm > model.metrics.algorithm
+          const modelType =
+            model.model_type ||
+            model.metadata?.algorithm ||
+            model.metrics?.algorithm ||
+            "Classification";
+          typeEl.textContent = modelType;
+
+          // Set training date from config metadata (from models_impl.py)
+          // Priority: model.training_date (direct) > model.metadata.training_date > model.trained_at
+          let trainingDate =
+            model.training_date ||
+            model.metadata?.training_date ||
+            model.trained_at;
+          if (trainingDate) {
+            // Try to format if it's a date string
+            try {
+              if (trainingDate.includes("-") && trainingDate.length === 10) {
+                // Already in YYYY-MM-DD format
+                const date = new Date(trainingDate);
+                dateEl.textContent = date.toLocaleDateString("fr-FR");
+              } else if (trainingDate.includes("T")) {
+                // ISO format
+                const date = new Date(trainingDate);
+                dateEl.textContent = date.toLocaleDateString("fr-FR");
+              } else {
+                dateEl.textContent = trainingDate;
+              }
+            } catch (e) {
+              dateEl.textContent = trainingDate;
+            }
+          } else {
+            dateEl.textContent = "N/A";
+          }
+
+          // Set model description
+          const description =
+            model.description || "Aucune description disponible";
+          descriptionEl.textContent = description;
+
+          panel.classList.remove("hidden");
+        }
+
+        function hideModelInfo() {
+          document.getElementById("model-info-panel").classList.add("hidden");
+        }
+
+        function showPredictionForm() {
+          document
+            .getElementById("prediction-form-section")
+            .classList.remove("hidden");
+          document.getElementById("submit-btn").disabled = false;
+        }
+
+        function hidePredictionForm() {
+          document
+            .getElementById("prediction-form-section")
+            .classList.add("hidden");
+          document.getElementById("submit-btn").disabled = true;
+        }
+
+        function showNoModelMessage() {
+          document
+            .getElementById("no-model-message")
+            .classList.remove("hidden");
+        }
+
+        function hideNoModelMessage() {
+          document.getElementById("no-model-message").classList.add("hidden");
+        }
+
+        // Update status badge
+        function updateStatusBadge(active) {
+          const badge = document.getElementById("model-status-badge");
+          if (active) {
+            badge.innerHTML = `
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+              Modèle Actif
+            `;
+            badge.className =
+              "text-xs font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full flex items-center";
+          } else {
+            badge.innerHTML = `
+              <span class="w-2 h-2 bg-gray-400 rounded-full mr-2"></span>
+              Sélectionnez un modèle
+            `;
+            badge.className =
+              "text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full flex items-center";
+          }
+        }
+
+        // Load form fields for model
+        async function loadFormFields(modelId) {
+          const container = document.getElementById("dynamic-form-fields");
+          container.innerHTML =
+            '<div class="md:col-span-2 text-center py-4"><span class="text-gray-500">Chargement du formulaire...</span></div>';
+
+          try {
+            const response = await fetch(`/ml/api/models/${modelId}/schema/`);
+            const data = await response.json();
+
+            if (data.success && data.data.schema) {
+              renderFormFields(data.data.schema);
+            } else {
+              // Default form for classification_objet_social
+              renderDefaultForm();
+            }
+          } catch (error) {
+            console.error("Error loading schema:", error);
+            renderDefaultForm();
+          }
+        }
+
+        // Render form fields from schema (from models_impl.py config)
+        function renderFormFields(schema) {
+          const container = document.getElementById("dynamic-form-fields");
+          container.innerHTML = "";
+
+          Object.entries(schema).forEach(([fieldName, fieldConfig]) => {
+            const div = document.createElement("div");
+            div.className = fieldName === "titre_clean" ? "md:col-span-2" : "";
+
+            const isRequired = fieldConfig.required !== false;
+            const fieldType = fieldConfig.type || "string";
+            const description = fieldConfig.description || "";
+            const choices = fieldConfig.choices || [];
+
+            let inputHtml = "";
+
+            // Check if field has predefined choices (from models_impl.py)
+            if (choices.length > 0) {
+              inputHtml = `<select name="${fieldName}" id="${fieldName}"
+                class="w-full px-4 py-3 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400 bg-white"
+                ${isRequired ? "required" : ""}>
+                <option value="" disabled selected>Sélectionnez une option...</option>
+                ${choices
+                  .map((c) => `<option value="${c}">${c}</option>`)
+                  .join("")}
+              </select>`;
+            } else if (
+              fieldType === "string" &&
+              (fieldName.includes("titre") || fieldName.includes("description"))
+            ) {
+              inputHtml = `<textarea name="${fieldName}" id="${fieldName}" rows="3" 
+                class="w-full px-4 py-3 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400"
+                placeholder="${description}"
+                ${isRequired ? "required" : ""}></textarea>`;
+            } else if (fieldType === "integer" || fieldType === "number") {
+              inputHtml = `<input type="number" name="${fieldName}" id="${fieldName}"
+                class="w-full px-4 py-3 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400"
+                placeholder="${description}"
+                ${
+                  fieldConfig.min !== undefined
+                    ? `min="${fieldConfig.min}"`
+                    : ""
+                }
+                ${
+                  fieldConfig.max !== undefined
+                    ? `max="${fieldConfig.max}"`
+                    : ""
+                }
+                ${isRequired ? "required" : ""}>`;
+            } else {
+              inputHtml = `<input type="text" name="${fieldName}" id="${fieldName}"
+                class="w-full px-4 py-3 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400"
+                placeholder="${description}"
+                ${isRequired ? "required" : ""}>`;
+            }
+
+            // Create label from field name or use description
+            const label =
+              fieldConfig.label ||
+              fieldName
+                .replace(/_/g, " ")
+                .replace(/\b\w/g, (l) => l.toUpperCase());
+
+            div.innerHTML = `
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                ${label}
+                ${isRequired ? '<span class="text-red-500">*</span>' : ""}
+              </label>
+              ${inputHtml}
+              ${
+                description
+                  ? `<p class="text-xs text-gray-500 mt-1">${description}</p>`
+                  : ""
+              }
+            `;
+
+            container.appendChild(div);
+          });
+        }
+
+        // Render default form for classification_objet_social
+        function renderDefaultForm() {
+          const container = document.getElementById("dynamic-form-fields");
+          container.innerHTML = `
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Titre de l'Association <span class="text-red-500">*</span>
+              </label>
+              <textarea name="titre_clean" id="titre_clean" rows="3" required
+                class="w-full px-4 py-3 border-2 border-beige-200 rounded-xl focus:ring-2 focus:ring-beige-400 focus:border-beige-400"
+                placeholder="Entrez le titre ou la description de l'association..."></textarea>
+              <p class="text-xs text-gray-500 mt-1">Le texte sera analysé pour prédire la catégorie d'activité</p>
+            </div>
+          `;
+        }
+
+        // Handle model selection
+        modelSelector.addEventListener("change", async function () {
+          const modelId = this.value;
+          if (!modelId) return;
+
+          currentModelId = modelId;
+          document.getElementById("selected-model-id").value = modelId;
+
+          // Find model info from cache
+          const models = modelsCache[currentObjective] || [];
+          const model = models.find((m) => m.model_id === modelId);
+
+          if (model) {
+            // Fetch additional model info if needed
+            try {
+              const response = await fetch(`/ml/api/models/${modelId}/`);
+              const data = await response.json();
+              if (data.success) {
+                showModelInfo(data.data.model);
+              } else {
+                showModelInfo(model);
+              }
+            } catch (error) {
+              showModelInfo(model);
+            }
+
+            hideNoModelMessage();
+            showPredictionForm();
+            updateStatusBadge(true);
+            loadFormFields(modelId);
+          }
+        });
+
+        // Setup navigation
+        document.querySelectorAll(".objective-nav-item").forEach((item) => {
+          item.addEventListener("click", async function (e) {
+            e.preventDefault();
+            const objective = this.dataset.objective;
+            currentObjective = objective;
+
+            // Update active state
+            document.querySelectorAll(".objective-nav-item").forEach((nav) => {
+              nav.classList.remove("active", "bg-beige-100", "text-beige-600");
+              nav.classList.add("text-gray-600");
+            });
+            this.classList.add("active");
+            this.classList.remove("text-gray-600");
+
+            // Update header
+            const config = objectives[objective];
+            if (config) {
+              document.getElementById("objective-title").textContent =
+                config.title;
+              document.getElementById("objective-description").textContent =
+                config.description;
+            }
+
+            // Reset model selection
+            currentModelId = null;
+            updateStatusBadge(false);
+            document
+              .getElementById("prediction-result")
+              .classList.add("hidden");
+
+            // Load models for this objective
+            await loadModelsForObjective(objective);
+          });
+        });
+
+        // Form submission handling
+        const form = document.querySelector("[data-prediction-form]");
+        if (form) {
+          form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            if (!currentModelId) {
+              alert("Veuillez sélectionner un modèle");
+              return;
+            }
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const submitIcon = submitBtn.querySelector(".submit-icon");
+            const loadingIcon = submitBtn.querySelector(".loading-icon");
+            const submitText = submitBtn.querySelector(".submit-text");
+
+            // Show loading state
+            submitBtn.disabled = true;
+            if (submitIcon) submitIcon.classList.add("hidden");
+            if (loadingIcon) loadingIcon.classList.remove("hidden");
+            if (submitText) submitText.textContent = "Prédiction en cours...";
+
+            // Gather form data
+            const formData = new FormData(form);
+            const data = {};
+            for (const [key, value] of formData.entries()) {
+              if (key !== "csrfmiddlewaretoken" && key !== "model_id") {
+                const numVal = parseFloat(value);
+                data[key] = isNaN(numVal) ? value : numVal;
+              }
+            }
+
+            try {
+              const response = await fetch(
+                `/ml/api/models/${currentModelId}/predict/`,
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": document.querySelector(
+                      "[name=csrfmiddlewaretoken]"
+                    ).value,
+                  },
+                  body: JSON.stringify({ data: data }),
+                }
+              );
+
+              const result = await response.json();
+
+              if (result.success) {
+                // Extract data from nested response structure
+                const predictionData = result.data || result;
+
+                const resultContainer =
+                  document.getElementById("prediction-result");
+                const successResult =
+                  resultContainer.querySelector(".result-success");
+
+                resultContainer.classList.remove("hidden");
+                if (successResult) {
+                  successResult.classList.remove("hidden");
+
+                  const predictionValue =
+                    successResult.querySelector(".prediction-value");
+                  if (predictionValue)
+                    predictionValue.textContent = predictionData.prediction;
+
+                  const modelUsedText =
+                    successResult.querySelector(".model-used-text");
+                  if (modelUsedText)
+                    modelUsedText.textContent =
+                      "Modèle: " +
+                      (predictionData.model_name || currentModelId);
+
+                  if (predictionData.confidence !== undefined) {
+                    const confidence = (
+                      predictionData.confidence * 100
+                    ).toFixed(1);
+                    const confidenceValue =
+                      successResult.querySelector(".confidence-value");
+                    if (confidenceValue)
+                      confidenceValue.textContent = confidence + "%";
+
+                    const confidenceBar =
+                      successResult.querySelector(".confidence-bar");
+                    if (confidenceBar)
+                      confidenceBar.style.width = confidence + "%";
+                  }
+
+                  if (predictionData.latency_ms !== undefined) {
+                    const latencyBadge =
+                      successResult.querySelector(".latency-badge");
+                    if (latencyBadge)
+                      latencyBadge.textContent =
+                        predictionData.latency_ms.toFixed(0) + " ms";
+                  }
+
+                  if (predictionData.probabilities) {
+                    const probSection = successResult.querySelector(
+                      ".probabilities-section"
+                    );
+                    const probBars =
+                      probSection?.querySelector(".probability-bars");
+
+                    if (probSection && probBars) {
+                      probSection.classList.remove("hidden");
+                      probBars.innerHTML = "";
+
+                      Object.entries(predictionData.probabilities)
+                        .sort((a, b) => b[1] - a[1])
+                        .forEach(([className, prob]) => {
+                          const percentage = (prob * 100).toFixed(1);
+                          probBars.innerHTML += `
+                            <div class="flex items-center space-x-3">
+                              <span class="text-xs font-medium text-gray-600 w-24 truncate">${className}</span>
+                              <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="bg-beige-400 rounded-full h-2 transition-all duration-500" style="width: ${percentage}%"></div>
+                              </div>
+                              <span class="text-xs font-semibold text-gray-700 w-12 text-right">${percentage}%</span>
+                            </div>
+                          `;
+                        });
+                    }
+                  }
+                }
+              } else {
+                alert("Erreur: " + (result.error || "Une erreur est survenue"));
+              }
+            } catch (error) {
+              console.error("Prediction error:", error);
+              alert("Erreur de connexion au serveur");
+            } finally {
+              submitBtn.disabled = false;
+              if (submitIcon) submitIcon.classList.remove("hidden");
+              if (loadingIcon) loadingIcon.classList.add("hidden");
+              if (submitText) submitText.textContent = "Lancer la Prédiction";
+            }
+          });
+        }
+
+        // Initial load
+        loadModelsForObjective(currentObjective);
+      });
+    </script>
+  </body>
+</html>
