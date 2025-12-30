@@ -330,7 +330,7 @@
       </aside>
 
       <!-- Main Content -->
-      <main id="main-content" class="flex-1 ml-64 p-8 min-h-screen transition-all duration-300">
+      <main id="main-content" class="flex-1 ml-64 p-8 min-h-screen transition-all duration-300 ">
         <!-- Dynamic Header -->
         <div class="mb-8">
           <h1
@@ -429,11 +429,11 @@
             </div>
 
             <!-- Power BI Embed Container -->
-            <div class="p-6">
+            <div class="p-2">
               <div
                 id="powerbi-container"
                 class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
-                style="min-height: 500px">
+                style="min-height: 300px">
                 <!-- Default Message -->
                 <div id="powerbi-default-message" class="text-center p-8">
                   <div
@@ -478,14 +478,16 @@
                   <iframe 
                     title="pbi" 
                     width="100%" 
-                    height="600" 
-                    src="https://app.powerbi.com/reportEmbed?reportId=43b2cdd3-3fa0-4b6f-b983-1b3821333529&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
+                    height="900" 
+                    src="https://app.powerbi.com/reportEmbed?reportId=d4c2d77e-5c12-45fb-8cab-4784adeb985f&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
                     frameborder="0" 
                     allowFullScreen="true">
                   </iframe>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
           <!-- Machine Learning Section -->
           <div id="ml-section" class="mb-8 dashboard-draggable section-toggleable" draggable="true">
@@ -883,7 +885,7 @@
             </div>
           </div>
         </div>
-        </div> <!-- fin side-by-side-container -->
+      </div> <!-- fin side-by-side-container -->
       </main>
     </div>
 
@@ -1521,6 +1523,42 @@
         updatePowerBISection(currentObjective);
       });
     </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+  function resizePowerBIIframe() {
+    const container = document.getElementById('powerbi-container');
+    const iframe = document.querySelector('#powerbi-adoption-numerique iframe');
+    
+    if (container && iframe) {
+      // Obtenir la largeur disponible
+      const availableWidth = container.offsetWidth;
+      const availableHeight = window.innerHeight - 500; // Ajustez selon vos besoins
+      
+      // Appliquer les dimensions
+      iframe.style.width = '100%';
+      iframe.style.height = Math.max(availableHeight, 600) + 'px';
+      
+      console.log('Power BI iframe redimensionné:', {
+        width: availableWidth,
+        height: availableHeight
+      });
+    }
+  }
+  
+  // Redimensionner au chargement
+  resizePowerBIIframe();
+  
+  // Redimensionner lors du changement de taille de fenêtre
+  window.addEventListener('resize', resizePowerBIIframe);
+  
+  // Redimensionner lors du changement d'objectif
+  document.querySelectorAll('.objective-nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      setTimeout(resizePowerBIIframe, 100);
+    });
+  });
+});
+</script>
     <script>
 document.addEventListener("DOMContentLoaded", function () {
   const dndContainer = document.getElementById("side-by-side-container"); // cible le bon conteneur

@@ -14,7 +14,27 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+X_FRAME_OPTIONS = "ALLOWALL"
+CSP_FRAME_SRC = ["'self'", "https://app.powerbi.com", "https://*.powerbi.com"]
+CSP_SCRIPT_SRC = ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com"]
+CSP_STYLE_SRC = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"]
+CSP_FONT_SRC = ["'self'", "https://fonts.gstatic.com"]
+CSP_IMG_SRC = ["'self'", "data:", "https:", "blob:"]
+CSP_CONNECT_SRC = ["'self'", "https://app.powerbi.com", "https://*.powerbi.com"]
+CSRF_TRUSTED_ORIGINS = [
+    "https://app.powerbi.com",
+    "https://*.powerbi.com",
+]
 
+# 4. CORS Headers (si vous utilisez django-cors-headers)
+CORS_ALLOWED_ORIGINS = [
+    "https://app.powerbi.com",
+]
+
+CORS_ALLOW_CREDENTIALS = True
+
+# 5. Désactiver certaines protections pour les iframes externes
+SECURE_CROSS_ORIGIN_OPENER_POLICY = None
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
