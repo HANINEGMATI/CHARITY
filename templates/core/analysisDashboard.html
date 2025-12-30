@@ -1,4 +1,5 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="fr">
   <head>
@@ -55,6 +56,19 @@
       }
       .model-info-panel {
         animation: fadeIn 0.3s ease-in-out;
+      }
+      .dashboard-draggable {
+  transition: box-shadow 0.2s, border-color 0.2s;
+      }
+      .dashboard-draggable.dragging {
+        opacity: 0.7;
+        box-shadow: 0 0 0 4px #d4a57444;
+        border-color: #d4a574 !important;
+        z-index: 10;
+      }
+      .dashboard-draggable.drag-over {
+        border: 2px dashed #c08552 !important;
+        background: #faf8f5;
       }
       @keyframes fadeIn {
         from {
@@ -121,13 +135,20 @@
     </nav>
 
     <div class="flex pt-16">
+      <!-- Sidebar Toggle Button -->
+      <button id="sidebar-toggle" class="fixed top-20 left-2 z-50 bg-white border border-beige-200 rounded-full shadow p-2 flex items-center justify-center transition hover:bg-beige-50 focus:outline-none" title="Afficher/Masquer le menu">
+        <svg id="sidebar-toggle-icon" class="w-6 h-6 text-beige-600 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
       <!-- Sidebar -->
       <aside
-        class="fixed left-0 top-16 h-full w-64 bg-white border-r border-beige-200 shadow-sm overflow-y-auto">
+        id="sidebar"
+        class="fixed left-0 top-16 h-full w-64 bg-white border-r border-beige-200 shadow-sm overflow-y-auto transition-transform duration-300">
         <div class="p-6">
           <div class="mb-6">
             <h3
-              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 mt-12">
               Objectifs d'Analyse
             </h3>
             <nav class="space-y-2" id="objectives-nav">
@@ -249,7 +270,7 @@
 
           <div class="mb-6">
             <h3
-              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 mt-4">
               Paramètres
             </h3>
             <nav class="space-y-2">
@@ -309,7 +330,7 @@
       </aside>
 
       <!-- Main Content -->
-      <main class="flex-1 ml-64 p-8 min-h-screen">
+      <main id="main-content" class="flex-1 ml-64 p-8 min-h-screen transition-all duration-300">
         <!-- Dynamic Header -->
         <div class="mb-8">
           <h1
@@ -323,12 +344,23 @@
           </p>
         </div>
 
-        <!-- Power BI Dashboard Section -->
-        <div class="mb-8">
-          <div
-            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
-            <div
-              class="bg-gradient-to-r from-beige-100 to-white px-6 py-4 border-b border-beige-200">
+        <!-- Toggle Side by Side Button (juste sous le titre) -->
+        <div class="flex justify-end mb-4">
+          <button id="main-toggle-side-btn" class="toggle-side-btn flex items-center space-x-2 px-4 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-beige-600 font-semibold shadow transition" title="Afficher les sections côte à côte">
+            <svg class="w-6 h-6 text-beige-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+              <rect x="14" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+            </svg>
+            <span class="hidden md:inline">Côte à côte</span>
+          </button>
+        </div>
+
+        <!-- Conteneur side by side dédié -->
+        <div id="side-by-side-container">
+          <!-- Power BI Dashboard Section -->
+          <div id="powerbi-dashboard" class="mb-8 dashboard-draggable section-toggleable" draggable="true">
+          <div class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-beige-100 to-white px-6 py-4 border-b border-beige-200">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                   <div
@@ -355,6 +387,13 @@
                   </div>
                 </div>
                 <div class="flex items-center space-x-2">
+                  <!-- Toggle Side by Side Icon -->
+                  <button class="toggle-side-btn" title="Afficher côte à côte" data-section="powerbi-dashboard">
+                    <svg class="w-6 h-6 text-beige-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <rect x="3" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+                      <rect x="14" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+                    </svg>
+                  </button>
                   <button
                     class="text-gray-600 hover:text-beige-500 p-2 hover:bg-beige-50 rounded-lg transition"
                     title="Actualiser">
@@ -393,8 +432,9 @@
             <div class="p-6">
               <div
                 id="powerbi-container"
-                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
-                style="min-height: 500px">
+                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center  "
+                style="min-height: 500px" 
+                draggable="true">
                 <div class="text-center p-8">
                   <div
                     class="w-20 h-20 bg-beige-200 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -409,6 +449,7 @@
                         stroke-width="2"
                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                     </svg>
+                    
                   </div>
                   <h3 class="text-xl font-bold text-gray-800 mb-2">
                     Dashboard Power BI
@@ -431,18 +472,27 @@
                     </svg>
                     <span>Zone réservée pour l'intégration Power BI</span>
                   </div>
+                  
                 </div>
-              </div>
+                <div id="powerbi-adoption-numerique" style="display:none; width:100%; height:100%;">
+                  <iframe 
+                    title="Digital Adoption Dashboard" 
+                    width="100%" 
+                    height="541" 
+                    src="https://app.powerbi.com/reportEmbed?reportId=43b2cdd3-3fa0-4b6f-b983-1b3821333529&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
+                    frameborder="0" 
+                    allowFullScreen="true"
+                    style="border:0; border-radius: 12px;">
+                  </iframe>
+                
             </div>
           </div>
         </div>
 
-        <!-- Machine Learning Section -->
-        <div id="ml-section" class="mb-8">
-          <div
-            class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
-            <div
-              class="bg-gradient-to-r from-amber-50 to-white px-6 py-4 border-b border-beige-200">
+          <!-- Machine Learning Section -->
+          <div id="ml-section" class="mb-8 dashboard-draggable section-toggleable" draggable="true">
+          <div class="bg-white rounded-2xl border-2 border-beige-200 shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-50 to-white px-6 py-4 border-b border-beige-200">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                   <div
@@ -469,6 +519,13 @@
                   </div>
                 </div>
                 <div id="ml-status" class="flex items-center space-x-2">
+                  <!-- Toggle Side by Side Icon -->
+                  <button class="toggle-side-btn" title="Afficher côte à côte" data-section="ml-section">
+                    <svg class="w-6 h-6 text-beige-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <rect x="3" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+                      <rect x="14" y="5" width="7" height="14" rx="2" stroke-width="2"/>
+                    </svg>
+                  </button>
                   <span
                     id="model-status-badge"
                     class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full flex items-center">
@@ -828,10 +885,74 @@
             </div>
           </div>
         </div>
+        </div> <!-- fin side-by-side-container -->
       </main>
     </div>
 
+    <style>
+      #side-by-side-container.side-by-side {
+        display: flex;
+        gap: 2rem;
+      }
+      #side-by-side-container.side-by-side .section-toggleable {
+        flex: 1 1 0;
+        margin-bottom: 0 !important;
+      }
+      @media (max-width: 1023px) {
+        #side-by-side-container.side-by-side {
+          flex-direction: column;
+        }
+        #side-by-side-container.side-by-side .section-toggleable {
+          margin-bottom: 2rem !important;
+        }
+      }
+    </style>
     <script>
+      // Toggle side by side logic (nouvelle version)
+      document.addEventListener("DOMContentLoaded", function () {
+        const sideBySideContainer = document.getElementById("side-by-side-container");
+        const mainToggleBtn = document.getElementById("main-toggle-side-btn");
+        let sideBySide = false;
+
+        function updateSideBySideLayout() {
+          if (sideBySide) {
+            sideBySideContainer.classList.add("side-by-side");
+          } else {
+            sideBySideContainer.classList.remove("side-by-side");
+          }
+        }
+
+        if (mainToggleBtn) {
+          mainToggleBtn.addEventListener('click', function () {
+            sideBySide = !sideBySide;
+            updateSideBySideLayout();
+          });
+        }
+      });
+
+      // Sidebar open/close logic
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("sidebar");
+        const mainContent = document.getElementById("main-content");
+        const toggleBtn = document.getElementById("sidebar-toggle");
+        const toggleIcon = document.getElementById("sidebar-toggle-icon");
+        let sidebarOpen = true;
+
+        toggleBtn.addEventListener("click", function () {
+          sidebarOpen = !sidebarOpen;
+          if (!sidebarOpen) {
+            sidebar.classList.add("-translate-x-full");
+            mainContent.classList.remove("ml-64");
+            mainContent.classList.add("ml-0");
+            toggleIcon.classList.add("rotate-180");
+          } else {
+            sidebar.classList.remove("-translate-x-full");
+            mainContent.classList.remove("ml-0");
+            mainContent.classList.add("ml-64");
+            toggleIcon.classList.remove("rotate-180");
+          }
+        });
+      });
       document.addEventListener("DOMContentLoaded", function () {
         // State management
         let currentObjective = "classification_objet_social";
@@ -850,7 +971,7 @@
             title: "Adoption Numérique",
             description:
               "Analyse de l'adoption des outils numériques par les associations",
-            hasML: false,
+            hasML: true,
           },
           prediction_subvention: {
             title: "Distribution des Subventions",
@@ -1209,6 +1330,18 @@
         });
 
         // Setup navigation
+        function updatePowerBISection(objective) {
+      const adoptionDiv = document.getElementById('powerbi-adoption-numerique');
+      const defaultDiv = document.getElementById('powerbi-default-message');
+      if (objective === 'adoption_numerique') {
+        adoptionDiv.style.display = 'flex';
+        defaultDiv.style.display = 'none';
+      } else {
+        adoptionDiv.style.display = 'none';
+        defaultDiv.style.display = 'block';
+      }
+    }
+        
         document.querySelectorAll(".objective-nav-item").forEach((item) => {
           item.addEventListener("click", async function (e) {
             e.preventDefault();
@@ -1388,5 +1521,50 @@
         loadModelsForObjective(currentObjective);
       });
     </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const dndContainer = document.getElementById("side-by-side-container"); // cible le bon conteneur
+  if (!dndContainer) return;
+  let draggedElem = null;
+
+  dndContainer.querySelectorAll(".dashboard-draggable").forEach((el) => {
+    el.addEventListener("dragstart", (e) => {
+      draggedElem = el;
+      el.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", el.id);
+    });
+    el.addEventListener("dragend", (e) => {
+      el.classList.remove("dragging");
+      draggedElem = null;
+      dndContainer.querySelectorAll(".dashboard-draggable").forEach((el2) => el2.classList.remove("drag-over"));
+    });
+    el.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (el !== draggedElem) el.classList.add("drag-over");
+    });
+    el.addEventListener("dragleave", (e) => {
+      el.classList.remove("drag-over");
+    });
+    el.addEventListener("drop", (e) => {
+      e.preventDefault();
+      el.classList.remove("drag-over");
+      if (draggedElem && el !== draggedElem) {
+        const rect = el.getBoundingClientRect();
+        const offset = e.clientY - rect.top;
+        if (offset < rect.height / 2) {
+          dndContainer.insertBefore(draggedElem, el);
+        } else {
+          if (el.nextSibling) {
+            dndContainer.insertBefore(draggedElem, el.nextSibling);
+          } else {
+            dndContainer.appendChild(draggedElem);
+          }
+        }
+      }
+    });
+  });
+});
+</script>
   </body>
 </html>

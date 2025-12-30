@@ -1,0 +1,53 @@
+{
+    "date_creation": "2025-12-14 19:37:18",
+    "nb_clusters": 4,
+    "features": [
+        "Age_Association",
+        "statut_encoded",
+        "secteur_encoded"
+    ],
+    "nb_associations": 1768462,
+    "random_state": 42,
+    "n_init": 20,
+    "max_iter": 500,
+    "inertia": 2116455.430867416,
+    "n_iter": 14,
+    "priorite_map": {
+        "0": "P1 - Opportunités Chaudes",
+        "1": "P2 - Potentiel Moyen",
+        "2": "P4 - Maintenance",
+        "3": "P3 - Difficiles"
+    },
+    "cluster_labels": {
+        "0": "Urbain Jeune",
+        "1": "Rural Mixte",
+        "2": "Rural Mature",
+        "3": "Urbain Ancien"
+    },
+    "cluster_stats": {
+        "0": {
+            "taille": 968614,
+            "pct_total": 54.77154725405465,
+            "age_moyen": 16.105977200412134,
+            "taux_web": 9.153285003107534
+        },
+        "1": {
+            "taille": 462094,
+            "pct_total": 26.129710448966392,
+            "age_moyen": 17.307104182265945,
+            "taux_web": 10.955130341445681
+        },
+        "2": {
+            "taille": 194856,
+            "pct_total": 11.018387728998418,
+            "age_moyen": 33.130942850104695,
+            "taux_web": 15.371864351110565
+        },
+        "3": {
+            "taille": 142898,
+            "pct_total": 8.080354567980539,
+            "age_moyen": 72.08144270738569,
+            "taux_web": 16.09399711682459
+        }
+    }
+}

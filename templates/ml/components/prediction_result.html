@@ -7,7 +7,7 @@ feedback buttons (default: true) - result_id: Optional ID suffix for multiple
 instances {% endcomment %} {% with result_id=result_id|default:'' %} {% with
 show_probabilities=show_probabilities|default:True %} {% with
 show_feedback=show_feedback|default:True %}
-
+{{ form.nom_objet_social }}
 <div
   id="prediction-result{{ result_id }}"
   class="prediction-result hidden mt-6 transition-all duration-300"

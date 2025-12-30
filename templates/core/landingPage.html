@@ -89,22 +89,73 @@
 
     <!-- Hero Section -->
     <section
-      class="min-h-screen flex items-center justify-center text-center px-6 pt-20 bg-gradient-to-b from-beige-50 via-white to-beige-100">
-      <div class="max-w-5xl mx-auto">
+      class="relative min-h-screen flex items-center justify-center text-center px-6 pt-20 bg-gradient-to-b from-beige-50 via-white to-beige-100 overflow-hidden">
+      <!-- Animated Background SVG Blobs -->
+      <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 w-full h-full z-0">
+        <svg class="absolute left-[-10vw] top-[-10vh] w-[60vw] h-[60vw] opacity-60 animate-blob1" viewBox="0 0 600 600" fill="none">
+          <g filter="url(#blur1)">
+            <path fill="url(#grad1)" d="M300,520Q220,600,120,520Q20,440,60,320Q100,200,200,120Q300,40,400,120Q500,200,540,320Q580,440,480,520Q380,600,300,520Z"/>
+          </g>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4a574"/>
+              <stop offset="100%" stop-color="#c08552"/>
+            </linearGradient>
+            <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="60" result="blur"/>
+              <feBlend in="SourceGraphic" in2="blur" mode="normal"/>
+            </filter>
+          </defs>
+        </svg>
+        <svg class="absolute right-[-15vw] bottom-[-10vh] w-[70vw] h-[70vw] opacity-40 animate-blob2" viewBox="0 0 600 600" fill="none">
+          <g filter="url(#blur2)">
+            <path fill="url(#grad2)" d="M300,520Q400,600,500,520Q600,440,560,320Q520,200,420,120Q320,40,220,120Q120,200,80,320Q40,440,140,520Q240,600,300,520Z"/>
+          </g>
+          <defs>
+            <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5e0c8"/>
+              <stop offset="100%" stop-color="#a67142"/>
+            </linearGradient>
+            <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="80" result="blur"/>
+              <feBlend in="SourceGraphic" in2="blur" mode="normal"/>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+      <style>
+        @keyframes blob1 {
+          0%,100% { transform: scale(1) translateY(0px) translateX(0px) rotate(0deg); }
+          33% { transform: scale(1.08) translateY(30px) translateX(40px) rotate(8deg); }
+          66% { transform: scale(0.95) translateY(-20px) translateX(-30px) rotate(-6deg); }
+        }
+        @keyframes blob2 {
+          0%,100% { transform: scale(1) translateY(0px) translateX(0px) rotate(0deg); }
+          33% { transform: scale(1.1) translateY(-40px) translateX(-30px) rotate(-10deg); }
+          66% { transform: scale(0.92) translateY(25px) translateX(35px) rotate(7deg); }
+        }
+        .animate-blob1 { animation: blob1 18s ease-in-out infinite; }
+        .animate-blob2 { animation: blob2 22s ease-in-out infinite; }
+      </style>
+      <div class="max-w-5xl mx-auto relative z-10">
         <div class="mb-6">
           <span
             class="bg-beige-200 text-beige-600 px-5 py-2 rounded-full text-sm font-semibold shadow-sm">
-            💝 Intelligence Artificielle pour le secteur associatif
+            Intelligence Artificielle pour le secteur associatif
           </span>
         </div>
         <h1
-          class="text-6xl md:text-7xl font-bold mb-6 leading-tight text-gray-800">
+          class="text-6xl md:text-7xl font-bold mb-6 leading-tight text-gray-800 drop-shadow-xl">
           Amplifiez l'Impact de Votre
           <span
-            class="bg-gradient-to-r from-beige-400 to-beige-500 bg-clip-text text-transparent">
+            class="bg-gradient-to-r from-beige-400 to-beige-500 bg-clip-text text-transparent animate-pulse-slow">
             Association
           </span>
         </h1>
+        <style>
+          @keyframes pulse-slow { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+          .animate-pulse-slow { animation: pulse-slow 3.5s cubic-bezier(.4,0,.6,1) infinite; }
+        </style>
         <p
           class="text-xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
           Plateforme d'analyse intelligente dédiée aux associations françaises.
@@ -138,15 +189,15 @@
         <div
           class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto bg-white rounded-2xl p-8 shadow-lg">
           <div>
-            <div class="text-4xl font-bold text-beige-500">500+</div>
+            <div class="text-4xl font-bold text-beige-500">2M+</div>
             <div class="text-gray-600 mt-2">Associations</div>
           </div>
           <div>
-            <div class="text-4xl font-bold text-beige-500">10M+</div>
+            <div class="text-4xl font-bold text-beige-500">3M+</div>
             <div class="text-gray-600 mt-2">Données analysées</div>
           </div>
           <div>
-            <div class="text-4xl font-bold text-beige-500">98%</div>
+            <div class="text-4xl font-bold text-beige-500">96%</div>
             <div class="text-gray-600 mt-2">Satisfaction</div>
           </div>
         </div>

@@ -9,7 +9,7 @@ endcomment %} {% load static %} {% with
 objective=objective|default:'classification_objet_social' %} {% with
 show_model_selector=show_model_selector|default:True %} {% with
 model_display=model_display|default:'dropdown' %}
-
+{{ form.nom_objet_social }}
 <div
   class="ml-prediction-form"
   id="prediction-form-{{ objective }}"

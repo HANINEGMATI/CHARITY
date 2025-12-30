@@ -17,9 +17,7 @@ from .trained_models.classification_objet_social.views import (
 )
 
 __all__ = [
-    'prediction_form_view',
-    'predict_view',
-    'activity_dashboard_view',
+    "prediction_form_view",
+    "predict_view",
+    "activity_dashboard_view",
 ]
-
-

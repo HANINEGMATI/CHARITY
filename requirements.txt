@@ -5,4 +5,5 @@ scikit-learn
 pandas
 numpy
 joblib
-
+catboost
+django-select2
