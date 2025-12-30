@@ -432,10 +432,10 @@
             <div class="p-6">
               <div
                 id="powerbi-container"
-                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center  "
-                style="min-height: 500px" 
-                draggable="true">
-                <div class="text-center p-8">
+                class="bg-beige-50 border-2 border-dashed border-beige-300 rounded-xl flex items-center justify-center"
+                style="min-height: 500px">
+                <!-- Default Message -->
+                <div id="powerbi-default-message" class="text-center p-8">
                   <div
                     class="w-20 h-20 bg-beige-200 rounded-full flex items-center justify-center mx-auto mb-4">
                     <svg
@@ -449,7 +449,6 @@
                         stroke-width="2"
                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                     </svg>
-                    
                   </div>
                   <h3 class="text-xl font-bold text-gray-800 mb-2">
                     Dashboard Power BI
@@ -472,22 +471,21 @@
                     </svg>
                     <span>Zone réservée pour l'intégration Power BI</span>
                   </div>
-                  
                 </div>
-                <div id="powerbi-adoption-numerique" style="display:none; width:100%; height:100%;">
+                
+                <!-- Power BI iframe for Adoption Numérique -->
+                <div id="powerbi-adoption-numerique" style="display:none;" class="w-full">
                   <iframe 
-                    title="Digital Adoption Dashboard" 
+                    title="pbi" 
                     width="100%" 
-                    height="541" 
+                    height="600" 
                     src="https://app.powerbi.com/reportEmbed?reportId=43b2cdd3-3fa0-4b6f-b983-1b3821333529&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
                     frameborder="0" 
-                    allowFullScreen="true"
-                    style="border:0; border-radius: 12px;">
+                    allowFullScreen="true">
                   </iframe>
-                
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
           <!-- Machine Learning Section -->
           <div id="ml-section" class="mb-8 dashboard-draggable section-toggleable" draggable="true">
@@ -1364,6 +1362,7 @@
               document.getElementById("objective-description").textContent =
                 config.description;
             }
+            updatePowerBISection(objective);
 
             // Reset model selection
             currentModelId = null;
@@ -1519,6 +1518,7 @@
 
         // Initial load
         loadModelsForObjective(currentObjective);
+        updatePowerBISection(currentObjective);
       });
     </script>
     <script>
@@ -1561,6 +1561,11 @@ document.addEventListener("DOMContentLoaded", function () {
             dndContainer.appendChild(draggedElem);
           }
         }
+        // Force les classes nécessaires après le drop
+        [draggedElem, el].forEach(section => {
+          if (!section.classList.contains('dashboard-draggable')) section.classList.add('dashboard-draggable');
+          if (!section.classList.contains('section-toggleable')) section.classList.add('section-toggleable');
+        });
       }
     });
   });
