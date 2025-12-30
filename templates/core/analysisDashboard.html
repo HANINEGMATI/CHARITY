@@ -151,8 +151,27 @@
               class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 mt-12">
               Objectifs d'Analyse
             </h3>
+            
             <nav class="space-y-2" id="objectives-nav">
+              <a
+                href="#"
+                data-objective="dashboard"
+                class="objective-nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-beige-50 hover:text-beige-600 font-medium transition">
+                 <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"></path>
+                </svg>
+                <span>Vue d'ensemble</span>
+              </a>
               <!-- Objective: Distribution des Activités (has ML model) -->
+               
               <a
                 href="#"
                 data-objective="classification_objet_social"
@@ -480,6 +499,16 @@
                     width="100%" 
                     height="900" 
                     src="https://app.powerbi.com/reportEmbed?reportId=d4c2d77e-5c12-45fb-8cab-4784adeb985f&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
+                    frameborder="0" 
+                    allowFullScreen="true">
+                  </iframe>
+                </div>
+                <div id="powerbi-dashboard-iframe" style="display:none;" class="w-full">
+                  <iframe 
+                    title="pbi" 
+                    width="100%" 
+                    height="500" 
+                    src="https://app.powerbi.com/reportEmbed?reportId=29c7847e-43e4-49d5-bcec-5f4c559f8a8b&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730" 
                     frameborder="0" 
                     allowFullScreen="true">
                   </iframe>
@@ -961,12 +990,19 @@
 
         // Objective configurations
         const objectives = {
+          dashboard: {
+            title: "Vue d'ensemble",
+            description:
+              "Tableau de bord analytique global des associations",
+            hasML: false,
+          },
           classification_objet_social: {
             title: "Distribution des Activités",
             description:
               "Classification des associations par type d'activité à l'aide de modèles ML",
             hasML: true,
           },
+          
           adoption_numerique: {
             title: "Adoption Numérique",
             description:
@@ -983,18 +1019,18 @@
             title: "Couverture Associative",
             description:
               "Analyse de la couverture territoriale des associations",
-            hasML: false,
+            hasML: true,
           },
           analyse_collaboration: {
             title: "Analyse de Collaboration",
             description: "Étude des collaborations entre associations",
-            hasML: false,
+            hasML: true,
           },
           tendances_dissolution: {
             title: "Tendances de Dissolution",
             description:
               "Analyse des tendances de dissolution des associations",
-            hasML: false,
+            hasML: true,
           },
         };
 
@@ -1330,17 +1366,25 @@
         });
 
         // Setup navigation
-        function updatePowerBISection(objective) {
-      const adoptionDiv = document.getElementById('powerbi-adoption-numerique');
-      const defaultDiv = document.getElementById('powerbi-default-message');
-      if (objective === 'adoption_numerique') {
-        adoptionDiv.style.display = 'flex';
-        defaultDiv.style.display = 'none';
-      } else {
-        adoptionDiv.style.display = 'none';
-        defaultDiv.style.display = 'block';
-      }
-    }
+  function updatePowerBISection(objective) {
+  const adoptionDiv = document.getElementById('powerbi-adoption-numerique');
+  const dashboardDiv = document.getElementById('powerbi-dashboard-iframe');
+  const defaultDiv = document.getElementById('powerbi-default-message');
+  
+  // Cacher tous les éléments d'abord
+  adoptionDiv.style.display = 'none';
+  dashboardDiv.style.display = 'none';
+  defaultDiv.style.display = 'none';
+  
+  // Afficher le bon élément selon l'objectif
+  if (objective === 'adoption_numerique') {
+    adoptionDiv.style.display = 'flex';
+  } else if (objective === 'dashboard') {
+    dashboardDiv.style.display = 'flex';
+  } else {
+    defaultDiv.style.display = 'block';
+  }
+}
         
         document.querySelectorAll(".objective-nav-item").forEach((item) => {
           item.addEventListener("click", async function (e) {
@@ -1365,6 +1409,13 @@
                 config.description;
             }
             updatePowerBISection(objective);
+            // Afficher ou masquer la section ML selon hasML
+            const mlSection = document.getElementById("ml-section");
+            if (config && config.hasML) {
+              mlSection.style.display = "";
+            } else {
+              mlSection.style.display = "none";
+            }
 
             // Reset model selection
             currentModelId = null;
@@ -1527,18 +1578,26 @@
 document.addEventListener("DOMContentLoaded", function () {
   function resizePowerBIIframe() {
     const container = document.getElementById('powerbi-container');
-    const iframe = document.querySelector('#powerbi-adoption-numerique iframe');
+    const adoptionIframe = document.querySelector('#powerbi-adoption-numerique iframe');
+    const dashboardIframe = document.querySelector('#powerbi-dashboard-iframe iframe');
     
-    if (container && iframe) {
-      // Obtenir la largeur disponible
+    if (container) {
       const availableWidth = container.offsetWidth;
-      const availableHeight = window.innerHeight - 500; // Ajustez selon vos besoins
+      const availableHeight = window.innerHeight - 500;
       
-      // Appliquer les dimensions
-      iframe.style.width = '100%';
-      iframe.style.height = Math.max(availableHeight, 600) + 'px';
+      // Redimensionner l'iframe adoption_numerique si visible
+      if (adoptionIframe) {
+        adoptionIframe.style.width = '100%';
+        adoptionIframe.style.height = Math.max(availableHeight, 600) + 'px';
+      }
       
-      console.log('Power BI iframe redimensionné:', {
+      // Redimensionner l'iframe dashboard si visible
+      if (dashboardIframe) {
+        dashboardIframe.style.width = '100%';
+        dashboardIframe.style.height = Math.max(availableHeight, 600) + 'px';
+      }
+      
+      console.log('Power BI iframes redimensionnés:', {
         width: availableWidth,
         height: availableHeight
       });
